@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base resets ──────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Roboto', Arial, sans-serif;
+    @apply bg-white text-gray-900 dark:bg-yt-dark dark:text-yt-text;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  a   { text-decoration: none; color: inherit; }
+  button { background: none; border: none; cursor: pointer; color: inherit; font-family: inherit; }
+  input, textarea, select { font-family: inherit; }
+  img { display: block; }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 dark:bg-yt-border;
+    border-radius: 3px;
+  }
+}
+
+/* ─── Reusable component classes ───────────────────────────── */
+@layer components {
+
+  /* Skeleton shimmer loader */
+  .skeleton {
+    @apply rounded;
+    background: linear-gradient(
+      90deg,
+      #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+  .dark .skeleton {
+    background: linear-gradient(
+      90deg,
+      theme('colors.yt.surface') 25%,
+      theme('colors.yt.surface2') 50%,
+      theme('colors.yt.surface') 75%
+    );
+    background-size: 200% 100%;
+  }
+
+  /* Category chip */
+  .chip {
+    @apply px-3 h-8 rounded-lg text-sm whitespace-nowrap cursor-pointer
+           select-none transition-all duration-200
+           bg-gray-100 text-gray-900
+           hover:bg-gray-900 hover:text-white
+           dark:bg-yt-surface dark:text-yt-text
+           dark:hover:bg-yt-text dark:hover:text-yt-dark;
+  }
+  .chip-active {
+    @apply bg-gray-900 text-white
+           dark:bg-yt-text dark:text-yt-dark;
+  }
+
+  /* Circle icon button */
+  .icon-btn {
+    @apply w-10 h-10 rounded-full flex items-center justify-center
+           transition-colors duration-200 flex-shrink-0
+           hover:bg-gray-100 dark:hover:bg-white/10;
+  }
+
+  /* Subscribe button */
+  .btn-sub {
+    @apply px-4 h-9 rounded-full text-sm font-semibold transition-all duration-200
+           bg-gray-900 text-white
+           dark:bg-yt-text dark:text-yt-dark
+           hover:opacity-90;
+  }
+  .btn-sub-active {
+    @apply bg-gray-100 text-gray-900
+           dark:bg-yt-surface dark:text-yt-text;
+  }
+
+  /* Pill action button (like, share…) */
+  .btn-action {
+    @apply flex items-center gap-1.5 px-3.5 h-9 rounded-full text-sm font-medium
+           transition-colors duration-200
+           bg-gray-100 hover:bg-gray-200
+           dark:bg-yt-surface dark:hover:bg-white/10;
+  }
+  .btn-action-active {
+    @apply text-yt-blue;
+  }
+
+  /* Standard text input */
+  .yt-input {
+    @apply w-full px-4 py-3 rounded-lg text-sm outline-none
+           transition-colors duration-200
+           bg-gray-50 border border-gray-200 text-gray-900 placeholder-gray-400
+           focus:border-yt-blue
+           dark:bg-yt-surface dark:border-yt-border
+           dark:text-yt-text dark:placeholder-yt-text3;
+  }
+
+  /* Toggle switch */
+  .toggle-track {
+    @apply relative w-11 h-6 rounded-full cursor-pointer
+           transition-colors duration-200
+           bg-gray-300 dark:bg-yt-border;
+  }
+  .toggle-track.on { @apply bg-yt-blue; }
+  .toggle-knob {
+    @apply absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white
+           shadow transition-all duration-200;
+  }
+  .toggle-track.on .toggle-knob { left: 22px; }
+
+  /* Sign-in outline button */
+  .btn-signin {
+    @apply flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium
+           border border-yt-blue text-yt-blue
+           hover:bg-yt-blue/10 transition-colors duration-200;
+  }
+}
+
+/* ─── Utilities ─────────────────────────────────────────────── */
+@layer utilities {
+  .scrollbar-hide { scrollbar-width: none; -ms-overflow-style: none; }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+
+  .line-clamp-1 {
+    display: -webkit-box; -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .line-clamp-2 {
+    display: -webkit-box; -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical; overflow: hidden;
+  }
+}
